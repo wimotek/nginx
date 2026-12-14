@@ -4,9 +4,18 @@ on:
   push:
     branches:
       - main
-    paths:
-      - 'nginx/**'
-      - '.github/workflows/build_nginx.yml'
+    # 黑名单：只排除纯文档类改动，其余任何文件变动都触发构建。
+    # 注意 paths / paths-ignore 的 glob 相对仓库根，不能带前导 / 或 ./；
+    # 同一事件里 paths 与 paths-ignore 不能同时定义；tag push 不评估路径过滤。
+    paths-ignore:
+      - "**/*.md"
+      - "LICENSE"
+      - "docs/**"
+  pull_request:
+    paths-ignore:
+      - "**/*.md"
+      - "LICENSE"
+      - "docs/**"
     tags:
       - 'nginx-v*.*.*'
   workflow_dispatch:
